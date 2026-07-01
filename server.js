@@ -60,11 +60,16 @@ app.get('/', (req, res) => res.send(`<!DOCTYPE html>
 <body>
   <h1>PIR Motion Alerts</h1>
   <div id="badge">Connecting...</div>
+  <button onclick="clearLog()" style="margin-bottom:16px;padding:6px 14px;background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:6px;cursor:pointer;">Clear log</button>
   <div id="log"><div id="empty">No motion detected yet.</div></div>
   <script>
     const badge = document.getElementById('badge');
     const log   = document.getElementById('log');
     const MAX   = 50;
+
+    function clearLog() {
+      log.innerHTML = '<div id="empty">No motion detected yet.</div>';
+    }
 
     const es = new EventSource('/events');
     es.onopen    = () => { badge.textContent = 'Live'; badge.classList.add('on'); };
