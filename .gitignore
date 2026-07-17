@@ -1,0 +1,17 @@
+# Secrets — never commit real credentials
+firmware/include/secrets.h
+secrets.h
+
+# PlatformIO / build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+
+# Node (alert server)
+node_modules/
+.env
+
+# Editor
+.vscode/
+.DS_Store
